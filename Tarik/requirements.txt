@@ -1,0 +1,5 @@
+flask>=3.1
+waitress>=3.0
+yt-dlp[default]>=2026.12.12
+deno>=2.3
+imageio-ffmpeg>=0.6
