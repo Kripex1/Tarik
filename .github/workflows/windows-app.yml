@@ -26,7 +26,7 @@ jobs:
           mkdir bin | Out-Null
           Copy-Item (python -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())") bin/ffmpeg.exe
           Copy-Item (python -c "import deno;print(deno.find_deno_bin())") bin/deno.exe
-          pyinstaller desktop/tarik.py --name Tarik --windowed --noconfirm --icon desktop/tarik.ico --paths . --specpath build `
+          pyinstaller desktop/tarik.py --name Tarik --windowed --noconfirm --icon "$PWD/desktop/tarik.ico" --paths . --specpath build `
             --add-data "$PWD/static;static" --add-data "$PWD/desktop/THIRD-PARTY.txt;." `
             --add-binary "$PWD/bin/ffmpeg.exe;bin" --add-binary "$PWD/bin/deno.exe;bin" `
             --collect-all yt_dlp_ejs --copy-metadata yt-dlp --copy-metadata imageio-ffmpeg
