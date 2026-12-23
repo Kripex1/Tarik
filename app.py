@@ -7,6 +7,7 @@ import json
 import os
 import re
 import shutil
+import sys
 import tempfile
 import threading
 import time
@@ -33,7 +34,8 @@ if os.environ.get("CODESPACE_NAME"):  # running in GitHub Codespaces: allow its 
     _domain = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
     ALLOWED_HOSTS.add(f"{os.environ['CODESPACE_NAME']}-{PORT}.{_domain}".lower())
 
-ROOT = Path(__file__).resolve().parent
+FROZEN = getattr(sys, "frozen", False)  # True inside the Windows app
+ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 WORK = Path(tempfile.mkdtemp(prefix="tarik-"))
 atexit.register(shutil.rmtree, WORK, ignore_errors=True)
 
@@ -85,15 +87,28 @@ def video_url(vid):
 
 
 # ---------------------------------------------------------------- yt-dlp
+def ffmpeg_path():
+    if FROZEN:
+        return str(ROOT / "bin" / "ffmpeg.exe")
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def deno_path():  # YouTube needs a JavaScript runtime; the "deno" package ships one
+    if FROZEN:
+        return str(ROOT / "bin" / "deno.exe")
+    try:
+        import deno
+        return deno.find_deno_bin()
+    except Exception:
+        return None
+
+
 def base_options():
     opts = {"quiet": True, "no_warnings": True, "noprogress": True, "noplaylist": True,
             "socket_timeout": 20, "retries": 5, "fragment_retries": 5, "color": "never",
-            "ffmpeg_location": imageio_ffmpeg.get_ffmpeg_exe()}
-    try:  # YouTube needs a JavaScript runtime; the "deno" package ships one
-        import deno
-        opts["js_runtimes"] = {"deno": {"path": deno.find_deno_bin()}}
-    except Exception:
-        pass
+            "ffmpeg_location": ffmpeg_path()}
+    if deno_path():
+        opts["js_runtimes"] = {"deno": {"path": deno_path()}}
     return opts
 
 
@@ -120,6 +135,8 @@ def friendly(error):
         return "Couldn't reach YouTube. Check your internet, then retry."
     if "no space" in low:
         return "Your disk is full. Free some space, then retry."
+    if FROZEN:
+        return "Download failed. Install the newest Tarik (see Guide), then retry."
     return "Download failed. Restart Tarik to get the latest engine, then retry."
 
 
@@ -306,6 +323,11 @@ def only_this_site():
         abort(403)
     if request.method not in ("GET", "HEAD") and not request.is_json:
         abort(415)
+
+
+@app.get("/api/ping")
+def ping():
+    return jsonify(app="tarik")
 
 
 @app.get("/")

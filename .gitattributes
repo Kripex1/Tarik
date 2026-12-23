@@ -3,3 +3,4 @@
 *.command text eol=lf
 *.woff2 binary
 static/app.js linguist-generated
+*.ico binary

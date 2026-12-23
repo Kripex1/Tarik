@@ -4,7 +4,13 @@ Paste YouTube links and save them as MP4 or MP3. Two or more videos are packed i
 
 ![Tarik home page](docs/home.png)
 
-## Start it
+## Windows app
+
+Download **Tarik-Setup.exe** from the [latest release](https://github.com/Kripex1/Tarik/releases/latest) and open it. Python isn't needed. If Windows shows a blue warning, choose **More info**, then **Run anyway**: the app is new and isn't signed with a paid certificate.
+
+To publish a new version with the latest download engine, open **Actions**, choose **Windows app**, then **Run workflow**.
+
+## Start it from the code
 
 1. Install [Python](https://www.python.org/downloads/) 3.11 or newer. On Windows, tick **Add python.exe to PATH**.
 2. Download this project (**Code**, then **Download ZIP**) and unzip it.

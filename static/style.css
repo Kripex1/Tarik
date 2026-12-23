@@ -122,3 +122,5 @@ textarea::placeholder{color:#c3ced8;opacity:1}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @supports not (backdrop-filter:blur(1px)){.card,.queue,.tile,.help{background:#18222eee}}
+
+.help a{color:#b5e5ff;text-decoration:underline;text-underline-offset:3px}

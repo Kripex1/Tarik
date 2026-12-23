@@ -1,0 +1,10 @@
+Tarik includes these projects, each under its own licence:
+
+FFmpeg (GPL v3)        https://ffmpeg.org   Windows build and source: https://www.gyan.dev/ffmpeg/builds/
+yt-dlp (Unlicense)     https://github.com/yt-dlp/yt-dlp
+Deno (MIT)             https://github.com/denoland/deno
+Mutagen (GPL v2+)      https://github.com/quodlibet/mutagen
+Python (PSF), Flask (BSD), Waitress (ZPL), Three.js (MIT), Inter and Pixelify Sans (OFL)
+
+Design adapted from the Fastshot kit by PrettySites.
+Use Tarik for your own videos, or ones you have permission to save.
