@@ -28,6 +28,11 @@ MAX_ITEMS = 50          # most videos in one batch
 PARALLEL = 3            # downloads running at the same time
 KEEP_SECONDS = 2 * 3600 # finished files are deleted after this long
 
+ALLOWED_HOSTS = {"127.0.0.1", "localhost"}
+if os.environ.get("CODESPACE_NAME"):  # running in GitHub Codespaces: allow its private address too
+    _domain = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+    ALLOWED_HOSTS.add(f"{os.environ['CODESPACE_NAME']}-{PORT}.{_domain}".lower())
+
 ROOT = Path(__file__).resolve().parent
 WORK = Path(tempfile.mkdtemp(prefix="tarik-"))
 atexit.register(shutil.rmtree, WORK, ignore_errors=True)
@@ -96,7 +101,9 @@ def friendly(error):
     text = re.sub(r"\x1b\[[0-9;]*m", "", str(error))
     low = text.lower()
     if "not a bot" in low or "429" in low:
-        return "YouTube is limiting requests from your network. Wait a while, then retry."
+        return ("YouTube blocks many downloads from GitHub's servers. Run Tarik on your own computer instead."
+                if os.environ.get("CODESPACE_NAME") else
+                "YouTube is limiting requests from your network. Wait a while, then retry.")
     if "private" in low:
         return "This video is private."
     if "confirm your age" in low or "age-restricted" in low:
@@ -295,7 +302,7 @@ def sweep():
 @app.before_request
 def only_this_site():
     """Stop other websites you visit from driving this local app."""
-    if request.host.split(":")[0] not in ("127.0.0.1", "localhost"):
+    if request.host.split(":")[0] not in ALLOWED_HOSTS:
         abort(403)
     if request.method not in ("GET", "HEAD") and not request.is_json:
         abort(415)

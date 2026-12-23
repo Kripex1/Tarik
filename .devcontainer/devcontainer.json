@@ -1,0 +1,11 @@
+{
+  "name": "Tarik",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "hostRequirements": { "cpus": 2 },
+  "containerEnv": { "TARIK_NO_BROWSER": "1" },
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "Tarik", "onAutoForward": "openBrowser" }
+  },
+  "postAttachCommand": "bash start.command"
+}

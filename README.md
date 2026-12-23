@@ -14,6 +14,14 @@ The first start takes a few minutes. Your browser then opens http://127.0.0.1:51
 
 ffmpeg and everything else is installed for you inside this folder.
 
+## Run it on GitHub (Codespaces)
+
+1. On the repo page, choose **Code**, then **Codespaces**, then **Create codespace on main**.
+2. Wait a few minutes. The site opens in a new tab by itself. If it doesn't, open the **Ports** tab and click the address next to Tarik.
+3. When you finish, stop the codespace at https://github.com/codespaces so it doesn't use up your free hours.
+
+Leave the port set to Private. YouTube often blocks downloads from cloud servers like GitHub's. If that happens, run Tarik on your own computer.
+
 ## If downloads fail
 
 YouTube changes often. Close Tarik and start it again: each start updates yt-dlp, the download engine.
